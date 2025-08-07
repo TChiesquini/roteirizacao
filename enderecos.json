@@ -1,0 +1,34 @@
+{
+  "entregas": [
+    {
+      "pedido": 1001,
+      "cliente": "João da Silva",
+      "peso": 12.5,
+      "endereco": "Positiva Industrial, Pedro Salles, Rua Manoel Carreiro, 120 - Distrito Empresarial, Aimorés - MG, 35200-000"
+    },
+    {
+      "pedido": 1002,
+      "cliente": "Maria Oliveira",
+      "peso": 8.7,
+      "endereco": "R. Pedro Gasparini, 291 - Eco, Santa Teresa - ES, 29650-000"
+    },
+    {
+      "pedido": 1003,
+      "cliente": "Carlos Lima",
+      "peso": 15.2,
+      "endereco": "R. Jerônimo Monteiro, 48 - Grama, Afonso Cláudio - ES, 29600-000"
+    },
+    {
+      "pedido": 1004,
+      "cliente": "Ana Souza",
+      "peso": 9.9,
+      "endereco": "R. Ricardo Bucher, 2-380 - Centro, Itaguaçu - ES, 29690-000"
+    },
+    {
+      "pedido": 1005,
+      "cliente": "Paulo Mendes",
+      "peso": 6.3,
+      "endereco": "R. Bernardino Monteiro, 404 - Centro, Santa Leopoldina - ES, 29640-000"
+    }
+  ]
+}

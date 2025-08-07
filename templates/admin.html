@@ -1,0 +1,42 @@
+<!-- templates/admin.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Administrativo</title>
+</head>
+<body>
+  <h2>Painel do Administrador</h2>
+
+  <h3>Usuários Cadastrados</h3>
+  <div id="usuarios"></div>
+
+  <h3>Rotas Calculadas</h3>
+  <div id="rotas"></div>
+
+  <script>
+    async function carregarUsuarios() {
+      const r = await fetch('/api/admin/usuarios');
+      const usuarios = await r.json();
+      document.getElementById('usuarios').innerHTML = usuarios.map(u => `
+        <p><strong>${u.nome}</strong> (${u.email}) - ${u.cidade}/${u.estado} - Criado em ${u.criado_em}</p>
+      `).join('');
+    }
+
+    async function carregarRotas() {
+      const r = await fetch('/api/admin/rotas');
+      const rotas = await r.json();
+      document.getElementById('rotas').innerHTML = rotas.map(r => `
+        <p>
+          Rota ID: ${r._id} | Entrega: ${r.entrega_id}<br>
+          Calculada em: ${r.calculado_em}<br>
+          <a href="/api/resultados/${r._id}" target="_blank">Ver Detalhes</a>
+        </p>
+      `).join('');
+    }
+
+    carregarUsuarios();
+    carregarRotas();
+  </script>
+</body>
+</html>

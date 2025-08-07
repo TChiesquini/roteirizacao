@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="pagina-cadastro">
+  <div class="cadastro-container">
+    <div class="modo-escuro-toggle">
+      <label>
+        <input type="checkbox" id="toggle-dark"> 🌙 Modo Escuro
+      </label>
+    </div>
+
+    <h2>Cadastro</h2>
+
+    <form id="form-cadastro">
+      <label for="nome"><i class="fas fa-user"></i> Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="cidade"><i class="fas fa-city"></i> Cidade:</label>
+      <input type="text" id="cidade" name="cidade" required>
+
+      <label for="estado"><i class="fas fa-map-marker-alt"></i> Estado:</label>
+      <input type="text" id="estado" name="estado" required>
+
+      <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telefone"><i class="fas fa-phone"></i> Telefone:</label>
+      <input type="text" id="telefone" name="telefone" required>
+
+      <label for="senha"><i class="fas fa-lock"></i> Senha:</label>
+      <input type="password" id="senha" name="senha" required>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <div class="voltar-index">
+      <a class="botao" href="/">Voltar à Página Inicial</a>
+    </div>
+  </div>
+
+  <script>
+    // Envio de dados do formulário
+    document.getElementById("form-cadastro").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const dados = {
+        nome: document.getElementById("nome").value,
+        cidade: document.getElementById("cidade").value,
+        estado: document.getElementById("estado").value,
+        email: document.getElementById("email").value,
+        telefone: document.getElementById("telefone").value,
+        senha: document.getElementById("senha").value
+      };
+
+      const resposta = await fetch("/api/usuarios/cadastro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados)
+      });
+
+      const resultado = await resposta.json();
+      alert(resultado.message || resultado.error);
+    });
+
+    // Dark mode toggle
+    document.getElementById("toggle-dark").addEventListener("change", function () {
+      document.body.classList.toggle("modo-escuro");
+    });
+  </script>
+</body>
+</html>

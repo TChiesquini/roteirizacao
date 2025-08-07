@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="pagina-login">
+  <div class="login-container">
+    <div class="modo-escuro-toggle" style="text-align: right;">
+      <label>
+        <input type="checkbox" id="toggle-dark"> 🌙 Modo Escuro
+      </label>
+    </div>
+
+    <h2>Login</h2>
+
+    <form id="form-login">
+      <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="senha"><i class="fas fa-lock"></i> Senha:</label>
+      <input type="password" id="senha" name="senha" required>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    <div class="voltar-index">
+      <a class="botao" href="/">Voltar à Página Inicial</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("form-login").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const dados = {
+        email: document.getElementById("email").value,
+        senha: document.getElementById("senha").value
+      };
+
+      const resposta = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados)
+      });
+
+      const resultado = await resposta.json();
+      if (resposta.ok) {
+        alert(resultado.message || "Login realizado com sucesso!");
+        window.location.href = "/painel";
+      } else {
+        alert(resultado.error || "Erro no login");
+      }
+    });
+
+    // Toggle modo escuro
+    document.getElementById("toggle-dark").addEventListener("change", function () {
+      document.body.classList.toggle("modo-escuro");
+    });
+  </script>
+</body>
+</html>

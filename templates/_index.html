@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogisticaPlus - Sistema de Roteirização</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-route"></i>
+                <span>LogisticaPlus</span>
+            </div>
+            <div>
+                <span class="status-badge status-pendente">Modo: Roteirização</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h1><i class="fas fa-map-marked-alt"></i> Sistema de Roteirização</h1>
+            <p>Selecione os pedidos que deseja incluir na rota de entregas:</p>
+            
+            <form id="form-entregas">
+                <div id="lista-pedidos">
+                    {% for entrega in entregas %}
+                    <div class="pedido">
+                        <div class="pedido-info">
+                            <p class="pedido-numero"><i class="fas fa-box-open"></i> Pedido #{{ entrega.pedido }}</p>
+                            <p><strong>Cliente:</strong> {{ entrega.cliente }}</p>
+                            <p><strong>Peso:</strong> {{ entrega.peso }} kg</p>
+                            <p><strong>Endereço:</strong> <i class="fas fa-map-marker-alt"></i> {{ entrega.endereco }}</p>
+                        </div>
+                        <div class="checkbox-container">
+                            <input type="checkbox" name="selecionado" value="{{ entrega.pedido }}" id="pedido-{{ entrega.pedido }}">
+                            <label for="pedido-{{ entrega.pedido }}" class="sr-only">Selecionar pedido</label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-route"></i> Gerar Rotas para Entregas Selecionadas
+                </button>
+            </form>
+        </div>
+        
+        <div id="resultados" class="resultados-container hidden">
+            <div class="card">
+                <h2><i class="fas fa-clipboard-check"></i> Resultados da Roteirização</h2>
+                <div id="detalhes-rotas"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

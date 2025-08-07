@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Administrativo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="pagina-painel">
+  <header class="painel-header">
+    <h1><i class="fas fa-cogs"></i> Painel Administrativo</h1>
+    <div class="painel-controles">
+      <label class="modo-escuro-toggle">
+        <input type="checkbox" id="toggle-dark"> 🌙 Modo Escuro
+      </label>
+      <a href="/logout" class="botao botao-secundario"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </div>
+  </header>
+
+  <main class="painel-conteudo">
+    <section class="painel-box">
+      <h2>Bem-vindo, {{ current_user.nome }}</h2>
+      <p>Aqui você pode visualizar suas rotas, entregas e ações administrativas.</p>
+    </section>
+
+    <section class="painel-box">
+      <h3>Resumo das Últimas Rotas</h3>
+      <ul class="lista-rotas">
+        {% for rota in rotas %}
+          <li>
+            <strong>Veículo {{ rota.veiculo }}</strong>: {{ rota.distancia_km }} km - {{ rota.tempo }}  
+            <a href="{{ rota.mapa_url }}" target="_blank" class="botao">Ver Mapa</a>
+          </li>
+        {% else %}
+          <li>Nenhuma rota registrada ainda.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Modo escuro toggle
+    document.getElementById("toggle-dark").addEventListener("change", function () {
+      document.body.classList.toggle("modo-escuro");
+    });
+  </script>
+</body>
+</html>
